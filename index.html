@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trader Quote Preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050505;
+        --line: rgba(255, 255, 255, 0.08);
+        --muted: rgba(255, 255, 255, 0.58);
+        --text: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 34%),
+          var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .page {
+        min-height: 100vh;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--line);
+        background: rgba(5, 5, 5, 0.92);
+        backdrop-filter: blur(10px);
+      }
+
+      .header-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+        image-rendering: pixelated;
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        justify-content: flex-end;
+      }
+
+      .search {
+        width: min(100%, 380px);
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .button {
+        border: 0;
+        border-radius: 8px;
+        background: #e6e6e6;
+        color: #050505;
+        padding: 11px 16px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .wallpaper {
+        min-height: calc(100vh - 73px);
+        display: grid;
+        place-items: center;
+        padding: 40px 24px;
+      }
+
+      .wallpaper-frame {
+        width: min(100%, 1280px);
+        aspect-ratio: 16 / 9;
+        min-height: 560px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #050505;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero-card {
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        background: #050505;
+        height: 100%;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #050505;
+      }
+
+      .quote-poster {
+        width: min(100%, 560px);
+        padding: 42px 32px 38px;
+        text-align: center;
+      }
+
+      .portrait-frame {
+        width: min(100%, 360px);
+        margin: 0 auto 34px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #161616;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      }
+
+      .portrait-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        filter: grayscale(1) contrast(1.12);
+      }
+
+      .korean-quote {
+        margin: 0 auto;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: clamp(18px, 3.4vw, 25px);
+        font-weight: 800;
+        line-height: 1.65;
+        word-break: keep-all;
+      }
+
+      .quote-source {
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.38);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .quote-actions {
+        margin-top: 24px;
+      }
+
+      .quote-next {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.82);
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .quote-next:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      @media (max-width: 720px) {
+        .header-inner {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .search {
+          width: 100%;
+        }
+
+        .wallpaper {
+          padding: 24px 14px;
+        }
+
+        .wallpaper-frame {
+          aspect-ratio: auto;
+          min-height: calc(100vh - 190px);
+        }
+
+        .quote-poster {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header>
+        <div class="header-inner">
+          <a class="brand" href="#top">
+            <img src="public/brand/linkbox-pixel-logo.svg" alt="" />
+            <div>
+              <p class="eyebrow">Trading discipline</p>
+              <h1>링크 모음집</h1>
+            </div>
+          </a>
+          <div class="actions">
+            <input class="search" type="text" placeholder="Search macro notes..." />
+            <button class="button" type="button">+ 링크 추가</button>
+          </div>
+        </div>
+      </header>
+      <div class="wallpaper">
+        <section class="wallpaper-frame">
+          <section class="hero-card">
+            <div class="hero">
+              <div class="quote-poster">
+                <div class="portrait-frame">
+                  <img id="quotePortrait" src="public/brand/trader-quote-portrait.svg" alt="Investor portrait" />
+                </div>
+                <blockquote class="korean-quote" id="dailyQuote">
+                  자신의 판단이 틀렸음을 알게 된 순간,<br />
+                  즉시 빠져나와라.<br />
+                  변명하거나 이유를 찾으려 하지 마라.
+                </blockquote>
+                <div class="quote-source" id="quoteSource">Daily quote 001 / 100</div>
+                <div class="quote-actions">
+                  <button class="quote-next" id="nextQuote" type="button">다른 명언 보기</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+    <script src="public/brand/daily-quotes.js"></script>
+    <script>
+      const quotes = window.LINK_COLLECTION_QUOTES || [];
+      const dailyQuote = document.getElementById("dailyQuote");
+      const quoteSource = document.getElementById("quoteSource");
+      const quotePortrait = document.getElementById("quotePortrait");
+      const nextQuote = document.getElementById("nextQuote");
+      const day = Math.floor(Date.now() / 86400000);
+      let index = quotes.length ? day % quotes.length : 0;
+
+      function formatQuote(text) {
+        return text
+          .split(/(?<=[.!?])\s+/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .join("<br />");
+      }
+
+      function renderQuote() {
+        const quote = quotes[index];
+        if (!quote) {
+          nextQuote.disabled = true;
+          return;
+        }
+
+        dailyQuote.innerHTML = formatQuote(quote.quoteKo);
+        quoteSource.textContent = `${quote.author} · ${String(index + 1).padStart(3, "0")} / ${quotes.length}`;
+        quotePortrait.src = quote.image;
+        quotePortrait.alt = `${quote.author} portrait`;
+      }
+
+      renderQuote();
+
+      nextQuote.addEventListener("click", () => {
+        if (!quotes.length) return;
+        index = (index + 1) % quotes.length;
+        renderQuote();
+      });
+    </script>
+  </body>
+</html>

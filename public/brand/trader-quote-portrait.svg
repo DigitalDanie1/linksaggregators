@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Trader portrait">
+  <rect width="360" height="360" fill="#111"/>
+  <rect x="70" y="58" width="220" height="244" fill="#181818"/>
+  <rect x="108" y="70" width="144" height="34" fill="#d8d8d8"/>
+  <rect x="88" y="104" width="184" height="30" fill="#bdbdbd"/>
+  <rect x="112" y="134" width="136" height="92" fill="#cfcfcf"/>
+  <rect x="132" y="154" width="24" height="16" fill="#111"/>
+  <rect x="204" y="154" width="24" height="16" fill="#111"/>
+  <rect x="156" y="200" width="48" height="12" fill="#111"/>
+  <rect x="112" y="226" width="136" height="34" fill="#8d8d8d"/>
+  <rect x="88" y="260" width="184" height="42" fill="#d8d8d8"/>
+  <rect x="120" y="302" width="120" height="28" fill="#f0f0f0"/>
+  <rect x="24" y="24" width="312" height="312" fill="none" stroke="#2e2e2e" stroke-width="2"/>
+</svg>
